@@ -1,13 +1,13 @@
-package dev.volkus.rxoorders;
+package dev.volkus.rxorders;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class RxoordersApplication {
+public class RxOrdersApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(RxoordersApplication.class, args);
+        SpringApplication.run(RxOrdersApplication.class, args);
     }
 
 }

@@ -1,10 +1,10 @@
-package dev.volkus.rxoorders;
+package dev.volkus.rxorders;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class RxoordersApplicationTests {
+class RxOrdersApplicationTests {
 
     @Test
     void contextLoads() {
