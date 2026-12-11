@@ -22,4 +22,8 @@ public class UserRole {
 
     @Column(name = "name", nullable = false, unique = true, length = 50)
     private String name;
+
+    public UserRole(String name) {
+        this.name = name;
+    }
 }

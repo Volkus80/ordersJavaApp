@@ -65,4 +65,10 @@ public class Order {
 
     @OneToMany(mappedBy = "order")
     private List<OrderPosition> orderPositions;
+
+    @Transient
+    public String getStatus() {return statusRef.getName();}
+
+    @Transient
+    public String getPriority() {return priorityRef.getName();}
 }
