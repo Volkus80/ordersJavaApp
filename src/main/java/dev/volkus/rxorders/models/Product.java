@@ -18,37 +18,34 @@ import java.math.BigDecimal;
 @Setter
 @ToString
 @EqualsAndHashCode
-@Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Setter(AccessLevel.NONE)
     private int id;
 
-    @NotBlank
+    @NotBlank(message = "Поле name не должно быть пустым")
     @Size(max = 255)
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @NotBlank
+    @NotBlank(message = "Поле code не должно быть пустым")
     @Size(max = 50)
     @Column(name = "code", nullable = false, length = 50)
     private String code;
 
-    @NotBlank
+    @NotBlank(message = "Поле loc не должно быть пустым")
     @Size(max = 20)
     @Column(name = "loc", nullable = false, length = 20)
     private String loc;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "Нет значения поля price")
+    @Positive(message = "Поле price должно быть больше 0")
     @Column(name = "price", nullable = false)
     private BigDecimal price;
 
-    @NotNull
-    @Positive
+    @NotNull(message = "Нет значения поля quantity")
+    @Positive(message = "Поле quantity должно быть больше 0")
     @Column(name = "quantity", nullable = false)
     private BigDecimal quantity;
 
@@ -58,4 +55,5 @@ public class Product {
 
     @Column(name = "image", columnDefinition = "varchar")
     private String image;
+
 }

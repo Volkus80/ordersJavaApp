@@ -10,6 +10,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    @ExceptionHandler(ProductExistsException.class)
+    public ResponseEntity<ErrorResponse> productExistsExceptionHandler(ProductExistsException ex) {
+        return ResponseEntity.badRequest().body(new ErrorResponse(ex.getMessage()));
+    }
+    @ExceptionHandler(ProductNotExistsException.class)
+    public ResponseEntity<ErrorResponse> productNotExistsExceptionHandler(ProductNotExistsException ex) {
+        return ResponseEntity.badRequest().body(new ErrorResponse(ex.getMessage()));
+    }
     @ExceptionHandler(UserExistsException.class)
     public ResponseEntity<ErrorResponse> userExistsExceptionHandler(UserExistsException ex) {
         return ResponseEntity.badRequest().body(new ErrorResponse(ex.getMessage()));

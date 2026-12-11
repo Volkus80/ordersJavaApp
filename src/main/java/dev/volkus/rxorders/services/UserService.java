@@ -5,6 +5,7 @@ import dev.volkus.rxorders.dto.UserRoleRepository;
 import dev.volkus.rxorders.dto.UsersRepository;
 import dev.volkus.rxorders.models.User;
 import dev.volkus.rxorders.models.UserRole;
+import dev.volkus.rxorders.utils.ValidationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +25,7 @@ import java.util.Optional;
 public class UserService {
     private final UsersRepository usersRepository;
     private final UserRoleRepository userRoleRepository;
+    private final ValidationService validationService;
 
     public User findUserById(Integer id) {
         return usersRepository.findById(id).orElseThrow(() -> new UserNotExistsException("Пользователь не существует"));
@@ -35,14 +37,8 @@ public class UserService {
 
     @Transactional
     public User createUser(UserRequestDto userRequestDto, BindingResult bindingResult) {
-        System.out.println("Binding result = " + bindingResult);
-        if(bindingResult.hasErrors()) {
-            final List<ObjectError> errors = bindingResult.getAllErrors();
-            String errorMessage = errors.stream()
-                                    .map(ObjectError::getDefaultMessage)
-                    .reduce("", (acc, message) -> acc.isEmpty() ? message : acc + " " + message);
-            throw new UserNotCreatedException(errorMessage);
-        }
+
+        validationService.throwIfError(bindingResult, (errorMessage) -> new UserNotCreatedException(errorMessage));
 
         if(usersRepository.existsByLogin(userRequestDto.getLogin())) {
             throw new UserExistsException("Пользователь уже существует");
