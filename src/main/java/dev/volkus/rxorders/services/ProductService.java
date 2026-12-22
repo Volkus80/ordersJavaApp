@@ -1,8 +1,5 @@
 package dev.volkus.rxorders.services;
-import dev.volkus.rxorders.api.ProductExistsException;
-import dev.volkus.rxorders.api.ProductNotChangedException;
-import dev.volkus.rxorders.api.ProductNotCreatedException;
-import dev.volkus.rxorders.api.ProductNotExistsException;
+import dev.volkus.rxorders.api.*;
 import dev.volkus.rxorders.dto.ProductRepository;
 import dev.volkus.rxorders.models.Product;
 import dev.volkus.rxorders.utils.ValidationService;
@@ -11,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -52,4 +50,17 @@ public class ProductService {
         }
         return productRepository.save(product);
     }
+
+//    @Transactional
+//    public Product decreaseProductQuantity(String productCode, double quantity) {
+//        Product product = findByCode(productCode);
+//        int result = productRepository.decreaseProductQuantity(productCode, new BigDecimal(String.valueOf(quantity)));
+//        if(result == 0) {
+//            throw new ProductNotEnoughException("Не достаточное количество товара " + product.getName());
+//        }
+//
+//
+//
+//        return product;
+//    }
 }

@@ -17,10 +17,18 @@ import java.math.BigDecimal;
 @Setter
 @ToString
 @EqualsAndHashCode
-@Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor
 public class OrderPosition {
+
+    @Builder
+    public OrderPosition(Order order, Product product, BigDecimal quantity, BigDecimal sum, BigDecimal collectedQuantity) {
+        this.order = order;
+        this.product = product;
+        this.quantity = quantity;
+        this.sum = sum;
+        this.collectedQuantity = collectedQuantity;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -42,5 +50,9 @@ public class OrderPosition {
     @NotNull
     @Column(name = "sum", nullable = false)
     private BigDecimal sum;
+
+
+    @Column(name = "collected_quantity", nullable = false )
+    private BigDecimal collectedQuantity;
 
 }
