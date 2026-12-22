@@ -43,6 +43,7 @@ create table if not exists Order_Position (
     order_id int not null references Orders(order_id) ,
     product_id int not null references Product(id) ,
     quantity decimal(12, 3) not null check ( quantity > 0 ) ,
+    collected_quantity decimal(12, 3) default 0,
     sum decimal(12, 2) not null check ( sum > 0 )
     );
 

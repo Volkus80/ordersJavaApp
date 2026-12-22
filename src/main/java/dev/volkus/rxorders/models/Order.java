@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -16,9 +17,7 @@ import java.util.List;
 @Table(name = "orders")
 @Getter
 @Setter
-@Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor
 @ToString
 @EqualsAndHashCode
 public class Order {
@@ -29,16 +28,16 @@ public class Order {
     private int id;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "status_id", referencedColumnName = "id", nullable = false)
     private OrderStatus statusRef;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "priority_id", nullable = false, referencedColumnName = "id")
     private OrderPriority priorityRef;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "client_id", referencedColumnName = "id")
     private User clientRef;
 
@@ -66,9 +65,21 @@ public class Order {
     @OneToMany(mappedBy = "order")
     private List<OrderPosition> orderPositions;
 
-    @Transient
+    @Transactional
     public String getStatus() {return statusRef.getName();}
 
-    @Transient
+    @Transactional
     public String getPriority() {return priorityRef.getName();}
+
+    @Builder
+    public Order(OrderStatus statusRef, OrderPriority priorityRef, User clientRef, Instant creationDate, Instant deadline, User collectorRef, BigDecimal sum, boolean isPayed) {
+        this.statusRef = statusRef;
+        this.priorityRef = priorityRef;
+        this.clientRef = clientRef;
+        this.creationDate = creationDate;
+        this.deadline = deadline;
+        this.collectorRef = collectorRef;
+        this.sum = sum;
+        this.isPayed = isPayed;
+    }
 }
